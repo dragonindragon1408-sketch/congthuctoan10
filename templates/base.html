@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Công Thức Toán 10</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        // Cấu hình MathJax: sử dụng ký hiệu $...$ cho công thức inline
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            }
+        };
+    </script>
+</head>
+<body>
+    <div class="navbar">
+        <a href="{{ url_for('index') }}">📚 Công Thức Toán 10</a>
+        <div>
+            {% if session.get('user_id') %}
+                <span>Xin chào, {{ session['username'] }}</span>
+                <a href="{{ url_for('download_formulas') }}">📥 Tải File Công Thức</a>
+                <a href="{{ url_for('logout') }}">Đăng Xuất</a>
+            {% else %}
+                <a href="{{ url_for('login') }}">Đăng Nhập</a>
+                <a href="{{ url_for('register') }}">Đăng Ký</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

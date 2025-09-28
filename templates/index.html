@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>TỔNG HỢP CÔNG THỨC TOÁN LỚP 10</h1>
+    <p>Nguồn tài liệu đầy đủ các công thức từ cơ bản đến nâng cao.</p>
+
+    {% for category, formulas_list in formulas.items() %}
+        <div class="formula-section">
+            <h2>{{ category }}</h2>
+            {% for item in formulas_list %}
+                <div class="formula-box">
+                    <h4>{{ item.name }}</h4>
+                    <p><strong>Định nghĩa:</strong> {{ item.definition }}</p>
+                    <p><strong>CÔNG THỨC:</strong> 
+                        <span class="formula-display">${{ item.latex | safe }}$</span>
+                    </p>
+                    <p><strong>Lưu ý:</strong> {{ item.note }}</p>
+                </div>
+            {% endfor %}
+        </div>
+    {% endfor %}
+
+    {% if is_logged_in %}
+        <p>🎉 Bạn đã đăng nhập. Hãy nhấn vào **Tải File Công Thức** trên thanh menu để lưu file về máy!</p>
+    {% else %}
+        <p>🔑 **Đăng ký/Đăng nhập** để mở khóa tính năng tải file tổng hợp tất cả công thức về máy.</p>
+    {% endif %}
+
+{% endblock %}
+{% endblock %}

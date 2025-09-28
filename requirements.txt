@@ -1,0 +1,4 @@
+Flask
+Flask-SQLAlchemy
+Flask-Bcrypt
+gunicorn  # Thêm thư viện này để chạy ứng dụng trên hosting
